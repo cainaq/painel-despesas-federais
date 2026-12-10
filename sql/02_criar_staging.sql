@@ -23,7 +23,7 @@ GO
 SET NOCOUNT ON;
 
 -- 1. Pasta dos CSVs (mesma do script 03)
-DECLARE @pasta NVARCHAR(260) = N'C:\Users\...\dados\';
+DECLARE @pasta NVARCHAR(260) = N'D:\despesasgov\dados\';  -- ajuste se a sua pasta for outra
 SET @pasta = @pasta + CASE WHEN RIGHT(@pasta,1)='\' THEN '' ELSE '\' END;
 
 -- 2. Escolher um CSV da pasta para ler o cabeçalho

@@ -23,7 +23,7 @@ SET NOCOUNT ON;
 TRUNCATE TABLE dbo.stg_execucao;
 
 -- 2. Configurar pasta dos CSVs
-DECLARE @pasta NVARCHAR(260) = N'C:\Users\...\dados\';
+DECLARE @pasta NVARCHAR(260) = N'D:\despesasgov\dados\';  -- ajuste se a sua pasta for outra
 SET @pasta = @pasta + CASE WHEN RIGHT(@pasta,1)='\' THEN '' ELSE '\' END;
 
 -- 3. Listar arquivos

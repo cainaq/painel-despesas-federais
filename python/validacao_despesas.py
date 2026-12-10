@@ -34,7 +34,7 @@ from sqlalchemy import create_engine
 # ---------------------------------------------------------------------------
 # Configuração: ajuste a pasta dos CSVs e o servidor
 # ---------------------------------------------------------------------------
-PASTA_CSV = Path(r"C:\Users\...\dados")
+PASTA_CSV = Path(r"D:\despesasgov\dados")  # ajuste se a sua pasta for outra
 SERVIDOR = "localhost"
 BANCO = "Transparencia"
 
