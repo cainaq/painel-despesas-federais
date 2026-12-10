@@ -22,11 +22,16 @@ CREATE OR ALTER VIEW dbo.vw_despesa_categoria AS
 SELECT
     mes_referencia, orgao_superior, funcao, grupo_despesa,
     valor_empenhado, valor_liquidado, valor_pago,
+    /* Classificação pelo grupo de despesa.
+       A versão anterior usava a função "Encargos especiais",
+       que também inclui transferências a estados e municípios
+       (FPE, FPM), e somava cerca de R$ 472 bi a mais na dívida.
+       Detalhes em docs/problemas_e_solucoes.md. */
     CASE
-        WHEN orgao_superior = 'Ministério da Fazenda'
-             AND funcao = 'Encargos especiais' THEN 'Dívida pública'
-        WHEN funcao = 'Previdência social'     THEN 'Previdência'
-        ELSE 'Discricionária'
+        WHEN grupo_despesa IN ('Juros e Encargos da Dívida',
+                               'Amortização/Refinanciamento da Dívida') THEN 'Dívida pública'
+        WHEN funcao = 'Previdência social'                              THEN 'Previdência'
+        ELSE 'Discricionárias'
     END AS categoria
 FROM dbo.fato_despesa;
 GO
